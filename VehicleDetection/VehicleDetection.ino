@@ -4,6 +4,9 @@ const int IR2 = 3;
 
 int Slot = 4;
 
+bool entryAccepted = false;
+bool exitDetected = false;
+
 int lastIR1State = HIGH;
 int lastIR2State = HIGH;
 
@@ -21,6 +24,8 @@ void setup() {
     Serial.println("Vehicle Detection System");
     Serial.print("Available Slots: ");
     Serial.println(Slot);
+
+    initializeDisplayAndGate();
 }
 
 void loop() {
@@ -40,6 +45,7 @@ void loop() {
 
         if (Slot > 0) {
             Slot--;
+            entryAccepted = true;
 
             Serial.println("Vehicle Entered");
             Serial.print("Available Slots: ");
@@ -67,6 +73,7 @@ void loop() {
 
         if (Slot < 4) {
             Slot++;
+            exitDetected = true;
 
             Serial.println("Vehicle Exited");
             Serial.print("Available Slots: ");
@@ -80,5 +87,6 @@ void loop() {
         lastIR2State = HIGH;
         lastIR2Time = millis();
     }
+    controlParkingSystem();
 }
 
